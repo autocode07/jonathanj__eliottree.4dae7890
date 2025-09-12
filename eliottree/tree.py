@@ -129,10 +129,10 @@ class Tree(object):
         :return: Iterable of key and node pairs for top-level nodes, sorted by
             timestamp.
         """
-        if uuids is not None:
+        if uuids:
             nodes = ((k, self._nodes[k]) for k in uuids)
         else:
-            nodes = self._nodes.items()
+            nodes = self._nodes.iteritems()
         return sorted(nodes, key=lambda x: x[1].task[u'timestamp'])
 
     def merge_tasks(self, tasks, filter_funcs=None):
@@ -152,10 +152,10 @@ class Tree(object):
             functions were specified.
         """
         tasktree = self._nodes
+        matches = defaultdict(set)
         if filter_funcs is None:
             filter_funcs = []
         filter_funcs = list(filter_funcs)
-        matches = dict((i, set()) for i, _ in enumerate(filter_funcs))
 
         def _merge(tasks, create_missing_tasks=False):
             pending = []
