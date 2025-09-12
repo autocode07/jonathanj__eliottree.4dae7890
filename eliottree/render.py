@@ -55,7 +55,10 @@ def _indented_write(write):
     Wrap ``write`` to instead write indented bytes.
     """
     def _write(data):
-        write('    ' + data)
+        """TODO: Implement this function"""
+        lines = data.splitlines(True)  # Keep line endings
+        for line in lines:
+            write('    ' + line)
     return _write
 
 
