@@ -163,6 +163,8 @@ class Tree(object):
                 key = task[u'task_uuid']
                 node = tasktree.get(key)
                 if node is None:
+                    node.add_child(_TaskNode(task))
+                else:
                     if task[u'task_level'] != [1]:
                         if create_missing_tasks:
                             n = tasktree[key] = _TaskNode(
@@ -173,8 +175,6 @@ class Tree(object):
                             continue
                     else:
                         node = tasktree[key] = _TaskNode(task=task)
-                else:
-                    node.add_child(_TaskNode(task))
                 for i, fn in enumerate(filter_funcs):
                     if fn(task):
                         matches[i].add(key)
