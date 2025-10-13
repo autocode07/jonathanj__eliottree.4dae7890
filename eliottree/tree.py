@@ -158,7 +158,6 @@ class Tree(object):
         matches = dict((i, set()) for i, _ in enumerate(filter_funcs))
 
         def _merge(tasks, create_missing_tasks=False):
-            pending = []
             for task in tasks:
                 key = task[u'task_uuid']
                 node = tasktree.get(key)
@@ -179,6 +178,7 @@ class Tree(object):
                     if fn(task):
                         matches[i].add(key)
             return pending
+            pending = []
 
         pending = _merge(tasks)
         if pending:
