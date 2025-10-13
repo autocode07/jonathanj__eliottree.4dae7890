@@ -57,6 +57,7 @@ def _indented_write(write):
     def _write(data):
         write('    ' + data)
     return _write
+    return _write
 
 
 def _truncate_value(value, limit):
