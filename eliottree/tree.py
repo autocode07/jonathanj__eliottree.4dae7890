@@ -80,10 +80,6 @@ class _TaskNode(object):
             levels = list(levels)
             level = levels.pop(0)
             children = parent._children
-            if level in children:
-                _add_child(children[level], levels)
-            else:
-                children[level] = node
         _add_child(self, node.task['task_level'])
 
     def children(self):
