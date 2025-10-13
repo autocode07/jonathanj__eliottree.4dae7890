@@ -38,12 +38,6 @@ def _format_value(value, field_hint=None, human_readable=False):
     elif isinstance(value, binary_type):
         # We guess bytes values are UTF-8.
         return value.decode('utf-8', 'replace')
-    if human_readable:
-        formatted = _format_value_raw(value)
-        if formatted is None:
-            formatted = _format_value_hint(value, field_hint)
-        if formatted is not None:
-            return formatted
     result = repr(value)
     if isinstance(result, binary_type):
         result = result.decode('utf-8', 'replace')
