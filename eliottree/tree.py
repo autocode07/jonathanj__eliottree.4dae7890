@@ -158,27 +158,8 @@ class Tree(object):
         matches = dict((i, set()) for i, _ in enumerate(filter_funcs))
 
         def _merge(tasks, create_missing_tasks=False):
-            pending = []
-            for task in tasks:
-                key = task[u'task_uuid']
-                node = tasktree.get(key)
-                if node is None:
-                    if task[u'task_level'] != [1]:
-                        if create_missing_tasks:
-                            n = tasktree[key] = _TaskNode(
-                                task=missing_start_task(task))
-                            n.add_child(_TaskNode(task))
-                        else:
-                            pending.append(task)
-                            continue
-                    else:
-                        node = tasktree[key] = _TaskNode(task=task)
-                else:
-                    node.add_child(_TaskNode(task))
-                for i, fn in enumerate(filter_funcs):
-                    if fn(task):
-                        matches[i].add(key)
-            return pending
+            """TODO: Implement this function"""
+            pass
 
         pending = _merge(tasks)
         if pending:
