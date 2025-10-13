@@ -77,13 +77,30 @@ class _TaskNode(object):
             levels it may be added as a grandchild.
         """
         def _add_child(parent, levels):
-            levels = list(levels)
-            level = levels.pop(0)
-            children = parent._children
-            if level in children:
-                _add_child(children[level], levels)
-            else:
-                children[level] = node
+            """TODO: Implement this function"""
+            parent_levels = parent.task['task_level']
+        
+            # If this node is a direct child (one level deeper)
+            if len(levels) == len(parent_levels) + 1 and levels[:-1] == parent_levels:
+                parent._children[levels[-1]] = node
+                return
+            
+            # If this node should be deeper in the tree
+            if len(levels) > len(parent_levels) + 1 and levels[:len(parent_levels)] == parent_levels:
+                # Find the next level index
+                next_level_index = levels[len(parent_levels)]
+            
+                # Check if we have a child at that level
+                if next_level_index not in parent._children:
+                    # Create a missing intermediate node
+                    intermediate_levels = parent_levels + [next_level_index]
+                    intermediate_task = missing_start_task(node.task)
+                    intermediate_task['task_level'] = intermediate_levels
+                    parent._children[next_level_index] = _TaskNode(task=intermediate_task)
+            
+                # Recursively add to the appropriate child
+                _add_child(parent._children[next_level_index], levels)
+    
         _add_child(self, node.task['task_level'])
 
     def children(self):
