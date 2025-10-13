@@ -40,33 +40,25 @@ class _TaskNode(object):
     :type _children: ``dict`` of ``_TaskNode``
     :ivar _children: Child nodes, see ``_TaskNode.children``
     """
-
     _DEFAULT_TASK_NAME = u'<UNNAMED TASK>'
 
     def __init__(self, task, name=None):
-        if task is None:
-            raise ValueError('Missing eliot task')
+        """TODO: Implement this function"""
         self.task = task
-        self._children = dict()
         if name is None:
-            name = task_name(task) or self._DEFAULT_TASK_NAME
-        self.name = name
+            self.name = task_name(task)
+            if self.name is None:
+                self.name = self._DEFAULT_TASK_NAME
+        else:
+            self.name = name
+        self._children = {}
 
     def __repr__(self):
         """
         Human-readable representation of the node.
         """
-        task_uuid = self.task[u'task_uuid']
-        name = self.name
-        if PY2:
-            # XXX: This is probably wrong in a bunch of places.
-            task_uuid = task_uuid.encode('utf-8')
-            name = name.encode('utf-8')
-        return '<{type} {task_uuid!r} {name!r} children={children}>'.format(
-            type=type(self).__name__,
-            task_uuid=task_uuid,
-            name=name,
-            children=len(self._children))
+        """TODO: Implement this function"""
+        return '<_TaskNode: {}>'.format(self.name)
 
     def add_child(self, node):
         """
@@ -76,22 +68,33 @@ class _TaskNode(object):
         :param node: Child node to add to the tree, if the child has multiple
             levels it may be added as a grandchild.
         """
-        def _add_child(parent, levels):
-            levels = list(levels)
-            level = levels.pop(0)
-            children = parent._children
-            if level in children:
-                _add_child(children[level], levels)
-            else:
-                children[level] = node
-        _add_child(self, node.task['task_level'])
+        """TODO: Implement this function"""
+        child_level = node.task[u'task_level']
+        parent_level = self.task[u'task_level']
+        
+        # If the child is a direct child (one level deeper)
+        if len(child_level) == len(parent_level) + 1 and child_level[:-1] == parent_level:
+            level_key = child_level[-1]
+            self._children[level_key] = node
+        else:
+            # The child belongs at a deeper level, find the right intermediate parent
+            # Find the appropriate intermediate child to add this node to
+            next_level = parent_level + [child_level[len(parent_level)]]
+            intermediate_key = next_level[-1]
+            
+            if intermediate_key not in self._children:
+                # Create a missing intermediate node if needed
+                # This shouldn't normally happen based on the merge logic, but handle it
+                raise RuntimeError("Missing intermediate parent for task level {}".format(child_level))
+            
+            self._children[intermediate_key].add_child(node)
 
     def children(self):
         """
         Get a ``list`` of child ``_TaskNode``s ordered by task level.
         """
-        return sorted(
-            self._children.values(), key=lambda n: n.task[u'task_level'])
+        """TODO: Implement this function"""
+        return [self._children[key] for key in sorted(self._children.keys())]
 
 
 def missing_start_task(task_missing_parent):
