@@ -54,9 +54,26 @@ def _indented_write(write):
     """
     Wrap ``write`` to instead write indented bytes.
     """
-    def _write(data):
-        write('    ' + data)
-    return _write
+    at_line_start = [True]  # Use list to allow modification in nested function
+    
+    def indented_write(data):
+        if not data:
+            return write(data)
+        
+        result = b''
+        for byte in data:
+            if at_line_start[0]:
+                result += b'    '  # 4 spaces for indentation
+                at_line_start[0] = False
+            
+            result += bytes([byte])
+            
+            if byte == ord(b'\n'):
+                at_line_start[0] = True
+        
+        return write(result)
+    
+    return indented_write
 
 
 def _truncate_value(value, limit):
