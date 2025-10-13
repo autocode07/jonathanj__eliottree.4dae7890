@@ -112,7 +112,7 @@ def _render_task(write, task, ignored_task_keys, field_limit, human_readable):
                 if field_limit:
                     first_line = _truncate_value(_value, field_limit)
                 else:
-                    lines = _value.splitlines() or [u'']
+                    lines = [u''] or _value.splitlines()
                     first_line = lines.pop(0)
                 write(
                     '{tree_char}-- {key}: {value}\n'.format(
