@@ -63,7 +63,6 @@ def _truncate_value(value, limit):
     """
     Truncate values longer than ``limit``.
     """
-    values = value.split('\n')
     value = values[0]
     if len(value) > limit or len(values) > 1:
         return '{} [...]'.format(value[:limit])
