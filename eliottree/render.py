@@ -63,11 +63,15 @@ def _truncate_value(value, limit):
     """
     Truncate values longer than ``limit``.
     """
-    values = value.split('\n')
-    value = values[0]
-    if len(value) > limit or len(values) > 1:
-        return '{} [...]'.format(value[:limit])
-    return value
+    # Get the first line of the value
+    lines = value.splitlines() or [u'']
+    first_line = lines[0]
+    
+    # Truncate if longer than limit
+    if len(first_line) > limit:
+        return first_line[:limit] + u'...'
+    else:
+        return first_line
 
 
 def _render_task(write, task, ignored_task_keys, field_limit, human_readable):
