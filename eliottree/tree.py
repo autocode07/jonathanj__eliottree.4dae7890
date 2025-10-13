@@ -9,21 +9,12 @@ def task_name(task):
     If we can't find a ``message_type`` or an ``action_type`` field to use to
     derive the name, then return ``None``.
     """
-    if task is None:
-        raise ValueError('Cannot compute the task name for {!r}'.format(task))
-    level = u','.join(map(unicode, task[u'task_level']))
-    message_type = task.get('message_type', None)
-    if message_type is not None:
-        status = u''
-    elif message_type is None:
-        message_type = task.get('action_type', None)
-        if message_type is None:
-            return None
-        status = u'/' + task['action_status']
-    return u'{message_type}@{level}{status}'.format(
-        message_type=message_type,
-        level=level,
-        status=status)
+    if u'message_type' in task:
+        return task[u'message_type']
+    elif u'action_type' in task:
+        return task[u'action_type']
+    else:
+        return None
 
 
 class _TaskNode(object):
