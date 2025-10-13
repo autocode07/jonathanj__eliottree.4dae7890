@@ -114,8 +114,6 @@ class Tree(object):
     :ivar _nodes: Internal tree storage, use ``Tree.nodes`` or
         ``Tree.matching_nodes`` to obtain the tree nodes.
     """
-    def __init__(self):
-        self._nodes = {}
 
     def nodes(self, uuids=None):
         """
