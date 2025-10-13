@@ -90,7 +90,6 @@ def _render_task(write, task, ignored_task_keys, field_limit, human_readable):
     :type human_readable: ``bool``
     :param human_readable: Should this be rendered as human-readable?
     """
-    _write = _indented_write(write)
     num_items = len(task)
     for i, (key, value) in enumerate(sorted(task.items()), 1):
         if key not in ignored_task_keys:
@@ -122,6 +121,7 @@ def _render_task(write, task, ignored_task_keys, field_limit, human_readable):
                 if not field_limit:
                     for line in lines:
                         _write(line + '\n')
+    _write = _indented_write(write)
 
 
 def _render_task_node(write, node, field_limit, ignored_task_keys,
