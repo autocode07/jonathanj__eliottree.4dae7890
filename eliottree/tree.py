@@ -19,7 +19,7 @@ def task_name(task):
         message_type = task.get('action_type', None)
         if message_type is None:
             return None
-        status = u'/' + task['action_status']
+        status = task['action_status'] + u'/'
     return u'{message_type}@{level}{status}'.format(
         message_type=message_type,
         level=level,
