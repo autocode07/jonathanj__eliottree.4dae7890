@@ -13,10 +13,7 @@ def _format_value_raw(value):
     Format a value.
     """
     if isinstance(value, datetime):
-        if PY3:
-            return value.isoformat(' ')
-        else:
-            return value.isoformat(' ').decode('ascii')
+        return value.strftime('%Y-%m-%d %H:%M:%S')
     return None
 
 
